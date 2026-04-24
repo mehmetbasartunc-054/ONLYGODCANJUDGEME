@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%">
+  <defs>
+    <!-- Core Gradients -->
+    <linearGradient id="wingGradLeft" x1="12" y1="12" x2="3" y2="3" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2ec4a0" />
+      <stop offset="100%" stop-color="#5aacf0" />
+    </linearGradient>
+    
+    <linearGradient id="wingGradRight" x1="12" y1="12" x2="21" y2="3" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2ec4a0" />
+      <stop offset="100%" stop-color="#5aacf0" />
+    </linearGradient>
+
+    <radialGradient id="tailGrad" cx="12" cy="14" r="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2ec4a0" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </radialGradient>
+
+    <linearGradient id="bodyGrad" x1="12" y1="6" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5aacf0" />
+      <stop offset="40%" stop-color="#2ec4a0" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+
+    <linearGradient id="headGrad" x1="12" y1="6" x2="12" y2="2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2ec4a0" />
+      <stop offset="100%" stop-color="#5aacf0" />
+    </linearGradient>
+
+    <radialGradient id="glowGrad" cx="12" cy="11" r="5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2ec4a0" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#5aacf0" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#2ec4a0" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Filters -->
+    <filter id="core-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="blur1" />
+      <feGaussianBlur stdDeviation="3" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0.5" stdDeviation="1.5" flood-color="#021020" flood-opacity="0.08" />
+    </filter>
+
+    <!-- Styles -->
+    <style><![CDATA[
+.pulse-glow {
+        animation: pulse 4s ease-in-out infinite;
+        transform-origin: 12px 11px;
+      }
+      .pulse-core {
+        animation: pulseCore 2s ease-in-out infinite;
+        transform-origin: 12px 11px;
+      }
+      .circuit-line {
+        fill: none;
+        stroke: #5aacf0;
+        stroke-width: 0.04;
+        opacity: 0.3;
+        stroke-dasharray: 1.5 3;
+        animation: flow 6s linear infinite;
+      }
+      .circuit-line-reverse {
+        fill: none;
+        stroke: #2ec4a0;
+        stroke-width: 0.04;
+        opacity: 0.3;
+        stroke-dasharray: 1.5 3;
+        animation: flowReverse 5s linear infinite;
+      }
+      .particle {
+        opacity: 0;
+        animation: floatUp 4s ease-in-out infinite;
+      }
+      .p1 { animation-delay: 0s; }
+      .p2 { animation-delay: 1.2s; }
+      .p3 { animation-delay: 2.5s; }
+      .p4 { animation-delay: 3.7s; }
+      .ring {
+        transform-origin: 12px 11px;
+        animation: spin 20s linear infinite;
+      }
+      .ring-reverse {
+        transform-origin: 12px 11px;
+        animation: spinReverse 25s linear infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(0.85); opacity: 0.6; }
+        50% { transform: scale(1.15); opacity: 1; }
+      }
+      @keyframes pulseCore {
+        0%, 100% { transform: scale(0.9); opacity: 0.8; }
+        50% { transform: scale(1.1); opacity: 1; }
+      }
+      @keyframes flow {
+        to { stroke-dashoffset: -9; }
+      }
+      @keyframes flowReverse {
+        to { stroke-dashoffset: 9; }
+      }
+      @keyframes floatUp {
+        0% { transform: translateY(1px) scale(0.6); opacity: 0; }
+        30% { opacity: 0.8; }
+        70% { opacity: 0.8; }
+        100% { transform: translateY(-2.5px) scale(1.1); opacity: 0; }
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinReverse {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+]]></style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="24" height="24" fill="#ffffff" />
+
+  <!-- Atmospheric Background Elements -->
+  <g id="atmosphere">
+    <!-- Subtle Grid -->
+    <path d="M 0,4 L 24,4 M 0,8 L 24,8 M 0,12 L 24,12 M 0,16 L 24,16 M 0,20 L 24,20 M 4,0 L 4,24 M 8,0 L 8,24 M 12,0 L 12,24 M 16,0 L 16,24 M 20,0 L 20,24" stroke="#f4f7fa" stroke-width="0.04" />
+    
+    <!-- Tech Rings -->
+    <circle cx="12" cy="11" r="7.5" stroke="#eef2f6" stroke-width="0.06" fill="none" />
+    <circle cx="12" cy="11" r="9.5" stroke="#eef2f6" stroke-width="0.08" fill="none" stroke-dasharray="0.2 0.6" class="ring" />
+    <circle cx="12" cy="11" r="11" stroke="#eef2f6" stroke-width="0.04" fill="none" stroke-dasharray="2 1" class="ring-reverse" />
+
+    <!-- Circuit Data Flows -->
+    <path d="M 1,21 L 5,21 L 7,19 L 7,15" class="circuit-line" />
+    <path d="M 23,21 L 19,21 L 17,19 L 17,15" class="circuit-line" />
+    <path d="M 3,3 L 6,3 L 8,5" class="circuit-line-reverse" />
+    <path d="M 21,3 L 18,3 L 16,5" class="circuit-line-reverse" />
+    
+    <!-- Circuit Nodes -->
+    <circle cx="7" cy="15" r="0.15" fill="#5aacf0" opacity="0.6" />
+    <circle cx="17" cy="15" r="0.15" fill="#5aacf0" opacity="0.6" />
+    <circle cx="8" cy="5" r="0.15" fill="#2ec4a0" opacity="0.6" />
+    <circle cx="16" cy="5" r="0.15" fill="#2ec4a0" opacity="0.6" />
+  </g>
+
+  <!-- Glowing Core (Behind Bird) -->
+  <g id="glows">
+    <circle cx="12" cy="11" r="4" fill="url(#glowGrad)" filter="url(#core-glow)" class="pulse-glow" />
+  </g>
+
+  <!-- Main Phoenix Illustration -->
+  <g id="phoenix" filter="url(#drop-shadow)" stroke="#ffffff" stroke-width="0.06" stroke-linejoin="round">
+    
+    <!-- TAIL FEATHERS -->
+    <g id="tail">
+      <!-- Center Tail -->
+      <polygon points="12,14 11,18 12,22" fill="url(#tailGrad)" />
+      <polygon points="12,14 11,18 12,22" fill="#ffffff" opacity="0.15" />
+      <polygon points="12,14 13,18 12,22" fill="url(#tailGrad)" />
+      <polygon points="12,14 13,18 12,22" fill="#000000" opacity="0.1" />
+      
+      <!-- Inner Left Tail -->
+      <polygon points="12,14 9,16 11,18" fill="url(#tailGrad)" />
+      <polygon points="12,14 9,16 11,18" fill="#ffffff" opacity="0.2" />
+      <polygon points="9,16 7,20 11,18" fill="url(#tailGrad)" />
+      <polygon points="9,16 7,20 11,18" fill="#000000" opacity="0.15" />
+      
+      <!-- Outer Left Tail -->
+      <polygon points="12,14 7.5,15 9,16" fill="url(#tailGrad)" />
+      <polygon points="12,14 7.5,15 9,16" fill="#ffffff" opacity="0.1" />
+      <polygon points="7.5,15 5,18 9,16" fill="url(#tailGrad)" />
+      <polygon points="7.5,15 5,18 9,16" fill="#000000" opacity="0.2" />
+
+      <!-- Inner Right Tail -->
+      <polygon points="12,14 15,16 13,18" fill="url(#tailGrad)" />
+      <polygon points="12,14 15,16 13,18" fill="#ffffff" opacity="0.2" />
+      <polygon points="15,16 17,20 13,18" fill="url(#tailGrad)" />
+      <polygon points="15,16 17,20 13,18" fill="#000000" opacity="0.15" />
+      
+      <!-- Outer Right Tail -->
+      <polygon points="12,14 16.5,15 15,16" fill="url(#tailGrad)" />
+      <polygon points="12,14 16.5,15 15,16" fill="#ffffff" opacity="0.1" />
+      <polygon points="16.5,15 19,18 15,16" fill="url(#tailGrad)" />
+      <polygon points="16.5,15 19,18 15,16" fill="#000000" opacity="0.2" />
+    </g>
+
+    <!-- WINGS -->
+    <g id="wings">
+      <!-- Left Wing -->
+      <polygon points="12,10 3,3 6,7" fill="url(#wingGradLeft)" />
+      <polygon points="12,10 3,3 6,7" fill="#000000" opacity="0.1" />
+      
+      <polygon points="12,10 6,7 8,11" fill="url(#wingGradLeft)" />
+      <polygon points="12,10 6,7 8,11" fill="#ffffff" opacity="0.2" />
+      
+      <polygon points="6,7 4,8 8,11" fill="url(#wingGradLeft)" />
+      <polygon points="6,7 4,8 8,11" fill="#000000" opacity="0.15" />
+      
+      <polygon points="12,10 8,11 12,14" fill="url(#wingGradLeft)" />
+      <polygon points="12,10 8,11 12,14" fill="#ffffff" opacity="0.1" />
+      
+      <polygon points="8,11 6,13 12,14" fill="url(#wingGradLeft)" />
+      <polygon points="8,11 6,13 12,14" fill="#000000" opacity="0.2" />
+
+      <!-- Right Wing -->
+      <polygon points="12,10 21,3 18,7" fill="url(#wingGradRight)" />
+      <polygon points="12,10 21,3 18,7" fill="#000000" opacity="0.1" />
+      
+      <polygon points="12,10 18,7 16,11" fill="url(#wingGradRight)" />
+      <polygon points="12,10 18,7 16,11" fill="#ffffff" opacity="0.2" />
+      
+      <polygon points="18,7 20,8 16,11" fill="url(#wingGradRight)" />
+      <polygon points="18,7 20,8 16,11" fill="#000000" opacity="0.15" />
+      
+      <polygon points="12,10 16,11 12,14" fill="url(#wingGradRight)" />
+      <polygon points="12,10 16,11 12,14" fill="#ffffff" opacity="0.1" />
+      
+      <polygon points="16,11 18,13 12,14" fill="url(#wingGradRight)" />
+      <polygon points="16,11 18,13 12,14" fill="#000000" opacity="0.2" />
+    </g>
+
+    <!-- BODY CORE -->
+    <g id="body">
+      <!-- Top Left -->
+      <polygon points="12,6 10,11 12,11" fill="url(#bodyGrad)" />
+      <polygon points="12,6 10,11 12,11" fill="#ffffff" opacity="0.3" />
+      <!-- Top Right -->
+      <polygon points="12,6 14,11 12,11" fill="url(#bodyGrad)" />
+      <polygon points="12,6 14,11 12,11" fill="#ffffff" opacity="0.1" />
+      <!-- Bottom Left -->
+      <polygon points="12,16 10,11 12,11" fill="url(#bodyGrad)" />
+      <polygon points="12,16 10,11 12,11" fill="#000000" opacity="0.1" />
+      <!-- Bottom Right -->
+      <polygon points="12,16 14,11 12,11" fill="url(#bodyGrad)" />
+      <polygon points="12,16 14,11 12,11" fill="#000000" opacity="0.25" />
+    </g>
+
+    <!-- HEAD & CREST -->
+    <g id="head">
+      <!-- Main Head Left -->
+      <polygon points="12,6 11,4 12,2" fill="url(#headGrad)" />
+      <polygon points="12,6 11,4 12,2" fill="#ffffff" opacity="0.2" />
+      <!-- Main Head Right -->
+      <polygon points="12,6 13,4 12,2" fill="url(#headGrad)" />
+      <polygon points="12,6 13,4 12,2" fill="#000000" opacity="0.1" />
+      
+      <!-- Crest Left -->
+      <polygon points="11,4 9,2.5 11.5,4.5" fill="url(#headGrad)" />
+      <polygon points="11,4 9,2.5 11.5,4.5" fill="#ffffff" opacity="0.3" />
+      <!-- Crest Right -->
+      <polygon points="13,4 15,2.5 12.5,4.5" fill="url(#headGrad)" />
+      <polygon points="13,4 15,2.5 12.5,4.5" fill="#000000" opacity="0.15" />
+    </g>
+  </g>
+
+  <!-- Foreground Accents (Inner Body Light & Particles) -->
+  <g id="foreground">
+    <!-- Inner Core Diamond -->
+    <polygon points="12,9.5 12.8,11 12,12.5 11.2,11" fill="#ffffff" class="pulse-core" />
+    
+    <!-- Floating Tech Particles -->
+    <polygon points="12,19 12.4,19.6 12,20.2 11.6,19.6" fill="#5aacf0" class="particle p1" />
+    <polygon points="7,13 7.3,13.5 7,14 6.7,13.5" fill="#2ec4a0" class="particle p2" />
+    <polygon points="17,13 17.3,13.5 17,14 16.7,13.5" fill="#a78bfa" class="particle p3" />
+    <polygon points="10,5 10.2,5.3 10,5.6 9.8,5.3" fill="#5aacf0" class="particle p4" />
+  </g>
+</svg>
