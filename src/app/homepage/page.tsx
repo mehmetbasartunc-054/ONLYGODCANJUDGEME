@@ -5,6 +5,7 @@ import HeroSection from "./components/HeroSection";
 import CampaignSection from "./components/CampaignSection";
 import ProductShowcase from "./components/ProductShowcase";
 import AIStyleQuiz from "./components/AIStyleQuiz";
+import SpinToWin from "./components/SpinToWin";
 import CTABanner from "./components/CTABanner";
 
 export default function HomepagePage() {
@@ -15,6 +16,7 @@ export default function HomepagePage() {
       <CampaignSection />
       <ProductShowcase />
       <AIStyleQuiz />
+      <SpinToWin />
       <CTABanner />
       <Footer />
     </main>
